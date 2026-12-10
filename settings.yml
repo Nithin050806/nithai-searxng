@@ -1,5 +1,12 @@
 ```yaml
-use_default_settings: true
+use_default_settings:
+  engines:
+    remove:
+      - duckduckgo
+      - google cse
+      - wikidata
+      - openstreetmap
+      - torch
 
 general:
   debug: false
@@ -21,42 +28,8 @@ search:
     - json
 
 outgoing:
-  request_timeout: 10.0
-  max_request_timeout: 15.0
+  request_timeout: 15.0
+  max_request_timeout: 20.0
   pool_connections: 50
   enable_http2: true
-
-engines:
-  # Disable engines currently failing
-  - name: duckduckgo
-    disabled: true
-
-  - name: google cse
-    disabled: true
-
-  - name: wikidata
-    disabled: true
-
-  - name: openstreetmap
-    disabled: true
-
-  - name: torch
-    disabled: true
-
-  # Enable alternative search engines
-  - name: bing
-    disabled: false
-    timeout: 10.0
-
-  - name: brave
-    disabled: false
-    timeout: 10.0
-
-  - name: startpage
-    disabled: false
-    timeout: 10.0
-
-  - name: wikipedia
-    disabled: false
-    timeout: 10.0
 ```
