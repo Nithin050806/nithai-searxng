@@ -1,11 +1,12 @@
+```yaml
 use_default_settings: true
 
 general:
   debug: false
   instance_name: "NITH AI Search"
+  contact_url: "https://www.nithai.online/"
 
 server:
-  # Overridden by the SEARXNG_SECRET environment variable on Render.
   secret_key: "replace-this-through-SEARXNG_SECRET"
   bind_address: "0.0.0.0"
   port: 10000
@@ -18,3 +19,44 @@ search:
   formats:
     - html
     - json
+
+outgoing:
+  request_timeout: 10.0
+  max_request_timeout: 15.0
+  pool_connections: 50
+  enable_http2: true
+
+engines:
+  # Disable engines currently failing
+  - name: duckduckgo
+    disabled: true
+
+  - name: google cse
+    disabled: true
+
+  - name: wikidata
+    disabled: true
+
+  - name: openstreetmap
+    disabled: true
+
+  - name: torch
+    disabled: true
+
+  # Enable alternative search engines
+  - name: bing
+    disabled: false
+    timeout: 10.0
+
+  - name: brave
+    disabled: false
+    timeout: 10.0
+
+  - name: startpage
+    disabled: false
+    timeout: 10.0
+
+  - name: wikipedia
+    disabled: false
+    timeout: 10.0
+```
