@@ -6,6 +6,7 @@ use_default_settings:
       - wikidata
       - openstreetmap
       - torch
+      - ahmia
 
 general:
   debug: false
@@ -32,3 +33,27 @@ outgoing:
   pool_connections: 50
   enable_http2: true
 
+engines:
+  - name: bing
+    disabled: false
+    timeout: 10.0
+
+  - name: google
+    disabled: false
+    timeout: 10.0
+
+  - name: qwant
+    disabled: false
+    timeout: 10.0
+
+  - name: yahoo
+    disabled: false
+    timeout: 10.0
+
+  - name: brave
+    disabled: false
+    timeout: 10.0
+
+  - name: wikipedia
+    disabled: false
+    timeout: 10.0
