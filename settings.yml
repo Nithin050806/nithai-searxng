@@ -1,59 +1,44 @@
-use_default_settings:
-  engines:
-    remove:
-      - duckduckgo
-      - google cse
-      - wikidata
-      - openstreetmap
-      - torch
-      - ahmia
+use_default_settings: true
 
 general:
   debug: false
   instance_name: "NITH AI Search"
-  contact_url: "https://www.nithai.online/"
 
 server:
   secret_key: "replace-this-through-SEARXNG_SECRET"
   bind_address: "0.0.0.0"
   port: 10000
   limiter: false
-  image_proxy: false
   public_instance: false
 
 search:
   safe_search: 1
+  default_lang: "en"
   formats:
     - html
     - json
 
 outgoing:
-  request_timeout: 15.0
-  max_request_timeout: 20.0
+  request_timeout: 20.0
+  max_request_timeout: 25.0
   pool_connections: 50
   enable_http2: true
 
 engines:
   - name: bing
     disabled: false
-    timeout: 10.0
 
   - name: google
     disabled: false
-    timeout: 10.0
 
-  - name: qwant
+  - name: duckduckgo
     disabled: false
-    timeout: 10.0
-
-  - name: yahoo
-    disabled: false
-    timeout: 10.0
 
   - name: brave
     disabled: false
-    timeout: 10.0
+
+  - name: startpage
+    disabled: false
 
   - name: wikipedia
     disabled: false
-    timeout: 10.0
